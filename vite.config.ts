@@ -35,7 +35,7 @@ export default defineConfig({
         navigateFallbackDenylist: [/^\/sw\.js$/, /^\/workbox-/, /^\/manifest\.webmanifest$/],
         runtimeCaching: [
           {
-            urlPattern: ({ request, url }) => request.destination === "image" && url.origin === self.location.origin,
+            urlPattern: ({ request, sameOrigin }) => sameOrigin && request.destination === "image",
             handler: "CacheFirst",
             options: { cacheName: "images", expiration: { maxEntries: 60, maxAgeSeconds: 60 * 60 * 24 * 30 } }
           }
