@@ -59,8 +59,8 @@ jobs:
           fi
           npx --yes @capacitor/assets generate \
             --android \
-            --iconBackgroundColor "#101827" \
-            --splashBackgroundColor "#101827"
+            --iconBackgroundColor "#000000" \
+            --splashBackgroundColor "#000000"
 
       - name: Numéro de version
         run: |
